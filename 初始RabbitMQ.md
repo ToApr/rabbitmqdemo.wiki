@@ -11,7 +11,12 @@
   安装向导链接：https://www.rabbitmq.com/install-windows.html
   安装 Erlang  ，安装rabbitmq server.
  Erlang 相当.framwork ,有了这玩意才能安装运行 rabbitmq server
- 傻瓜式安装。
+ 傻瓜式安装。  
+
+|Erlang 20.2 or later Erlang  Cookie 位置|对应位置|作用|
+|-------|----|-------------------------|
+| %HOMEDRIVE%%HOMEPATH%\.erlang.cookie| C:\Users\%USERNAME%\.erlang.cookie| 不详,可能 CLI tools |
+| %USERPROFILE%\.erlang.cookie | C:\WINDOWS\system32\config\systemprofile  | for the RabbitMQ Windows service |
 ## 2.rabitmq日志，消息DB目录 
 |配置项|默认目录|
 |---------------------|--------------|
