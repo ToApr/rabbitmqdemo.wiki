@@ -90,3 +90,19 @@ BindingKey和RoutingKey一样也是点号"."分隔的字符串；
 BindingKey中可以存在两种特殊字符串"*"和"#"，用于做模糊匹配，其中"*"用于匹配一个单词，"#"用于匹配多规格单词(可以是零个)
 ![topic](https://github.com/ToApr/image/blob/master/topic.png)
 * ***header***不常用
+# 代码
+客户端API向导：https://www.rabbitmq.com/dotnet-api-guide.html
+# RPC调用
+  
+RPC ， 是Remote Procedure Call 的简称，即远程过程调用。它是一种通过网络从远程计算
+机上请求服务，而不需要了解底层网络的技术。RPC 的主要功用是让构建分布式计算更容易，在提供强大的远程调用能力时不损失本地调用的语义简洁性。通俗点来说，假设有两台服务器A 和B ， 一个应用部署在A 服务器上，想要调用B 服务器上应用提供的函数或者方法，由于不在同一个内存空间， 不能直接调用，需要通过网络来表达调用的语义和传达调用的数据。
+  
+![rpc](https://github.com/ToApr/image/blob/master/rpc.png)
+  
+## RPC 的处理流程如下
+1. 当客户端启动时，创建一个匿名的回调队列(名称由RabbitMQ 自动创建，图4-7 中的回调队列为amq.gen-LhQzlgv3GhDOv8PIDabOXA ) 。
+2. 客户端为RPC 请求设置2 个属性: replyTo 用来告知RPC 服务端回复请求时的目的队列，即回调队列; correlationld 用来标记一个请求。
+3. 请求被发送到rpc_queue 队列中。
+4. RPC 服务端监听rpc_queue 队列中的请求，当请求到来时， 服务端会处理并且把带有结果的消息发送给客户端。接收的队列就是replyTo 设定的回调队列。
+5. 客户端监昕回调队列， 当有消息时， 检查correlationld 属性，如果与请求匹配，那就是结果了。
+
