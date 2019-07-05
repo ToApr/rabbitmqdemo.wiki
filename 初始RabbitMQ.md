@@ -105,4 +105,7 @@ RPC ， 是Remote Procedure Call 的简称，即远程过程调用。它是一�
 3. 请求被发送到rpc_queue 队列中。
 4. RPC 服务端监听rpc_queue 队列中的请求，当请求到来时， 服务端会处理并且把带有结果的消息发送给客户端。接收的队列就是replyTo 设定的回调队列。
 5. 客户端监昕回调队列， 当有消息时， 检查correlationld 属性，如果与请求匹配，那就是结果了。
+   
+***参考引用：https://mp.weixin.qq.com/s/9_OQaK2p5hiSgy4IYjvR5w
+         Rabbitmq实战指南  朱忠华 著***
 
