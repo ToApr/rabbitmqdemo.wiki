@@ -35,6 +35,9 @@
 ## 3.常用管理命令
   |命令|作用|
   |---------------------------|-------------------------|
+  | rabbitmq-service install||
+|rabbitmq-service enable||
+|rabbitmq-service start||
   |rabbitmqctl status||
   |rabbitmqctl list_users|查看用户列表|
   |rabbitmqctl add_user liufei liufei|添加用户|
