@@ -22,29 +22,29 @@ Rabbit2 和rabbit3加入rabbit1.
 
 **＃on rabbit2 **  
 
-rabbitmqctl stop_app ＃=>停止节点兔子@ rabbit2 ...完成。   
+`rabbitmqctl stop_app ＃=>停止节点兔子@ rabbit2 ...完成。   `
 
-rabbitmqctl reset ＃=>重置节点rabbit @ rabbit2 ...   
+`rabbitmqctl reset ＃=>重置节点rabbit @ rabbit2 ...   `
 
-rabbitmqctl join_cluster rabbit @ rabbit1 ＃=>群集节点rabbit @ rabbit2与[rabbit @ rabbit1] ...完成。  
+`rabbitmqctl join_cluster rabbit @ rabbit1 ＃=>群集节点rabbit @ rabbit2与[rabbit @ rabbit1] ...完成。  `
 
-rabbitmqctl start_app ＃=>起始节点兔子@ rabbit2 ...完成。  
+`rabbitmqctl start_app ＃=>起始节点兔子@ rabbit2 ...完成。  `
 
-rabbitmqctl cluster_status 查看集群状态
+`rabbitmqctl cluster_status 查看集群状态`
 
 
 
 **#on rabbit3**   
 
-rabbitmqctl stop_app ＃=>停止节点兔子@ rabbit3 ...完成。#on rabbit3   
+`rabbitmqctl stop_app ＃=>停止节点兔子@ rabbit3 ...完成。#on rabbit3   `
 
-rabbitmqctl reset ＃=>重置节点rabbit @ rabbit3 ...   
+`rabbitmqctl reset ＃=>重置节点rabbit @ rabbit3 ...   `
 
-rabbitmqctl join_cluster rabbit @ rabbit2 ＃=>群集节点兔子@ rabbit3与兔子@ rabbit2 ...完成。  
+`rabbitmqctl join_cluster rabbit @ rabbit2 ＃=>群集节点兔子@ rabbit3与兔子@ rabbit2 ...完成。  `
 
-rabbitmqctl start_app ＃=>启动节点rabbit @ rabbit3 ...完成。  
+`rabbitmqctl start_app ＃=>启动节点rabbit @ rabbit3 ...完成。  `
 
-rabbitmqctl cluster_status 查看集群状态  
+`rabbitmqctl cluster_status 查看集群状态  `
 
 ＃=>节点兔子的集群状态@ rabbit3 ... ＃=> [{nodes，[{disc，[rabbit @ rabbit1，rabbit @ rabbit2，rabbit @ rabbit3]}]}，＃=> { running_nodes，[rabbit @ rabbit2，rabbit @ rabbit3]}] ＃=> ...完成。#on rabbit3  
  
@@ -52,19 +52,19 @@ rabbitmqctl cluster_status 查看集群状态
 两种方法： 
 1.	要移除的节点存活，可以正常使用ctl 命令  
 
-rabbitmqctl  stop_app  停止节点  
+`rabbitmqctl  stop_app  停止节点  `
 
-rabbitmqctl reset      重置节点，包括集群信息。  
+`rabbitmqctl reset      重置节点，包括集群信息。  `
 
 验证  
 
-rabbitmqctl  start_app   
+`rabbitmqctl  start_app   `
 
-rabbitmqctl cluster_status    
+`rabbitmqctl cluster_status   ` 
 
 2.要移除的节点死了，不能使用ctl命令  
 
- rabbitmqctl forget_cluster_node rabbit@nodel –offline  
+ `rabbitmqctl forget_cluster_node rabbit@nodel –offline ` 
 
 " 一offline" 参数的添加让其可以在非运行状态下将nodel 剥离出当前集群。
 
