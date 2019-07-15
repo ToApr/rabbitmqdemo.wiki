@@ -32,7 +32,7 @@
 |RABBITMQ_PLUGINS_DIR|	安装目录/插件|
 |RABBITMQ_PLUGINS_EXPAND_DIR|	％RABBITMQ_MNESIA_BASE％ \ ％RABBITMQ_NODENAME％ -plugins-expand|
 |RABBITMQ_ENABLED_PLUGINS_FILE|	％RABBITMQ_BASE％ \ enabled_plugins|
-|RABBITMQ_CONFIG_FILE|配置文件目录指定|  
+|RABBITMQ_CONFIG_FILE|配置文件目录指定(advanced.config)|  
 
 ## 3.常用管理命令
   |命令|作用|
